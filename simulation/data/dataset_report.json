@@ -1,0 +1,93 @@
+{
+  "company": "NovaFin Cloud Technologies Pvt. Ltd.",
+  "seed": 42,
+  "days": 14,
+  "density": 1.0,
+  "employees": 32,
+  "service_accounts": 6,
+  "total_events": 14948,
+  "stream_counts": {
+    "cloudtrail": 10034,
+    "vpc_flow": 3374,
+    "auth_endpoint": 1540
+  },
+  "source_distribution": {
+    "cloudtrail": 10034,
+    "vpc_flow": 3374,
+    "auth_endpoint": 1540
+  },
+  "total_anomalies": 158,
+  "anomaly_rate_pct": 1.057,
+  "hard_negative_events": 52,
+  "attack_scenarios": 10,
+  "benign_confounders": 6,
+  "anomaly_types": {
+    "account_takeover_collection": 5,
+    "credential_stuffing": 14,
+    "cross_account_exfil": 2,
+    "cryptomining": 8,
+    "defense_evasion": 5,
+    "destructive_sabotage": 5,
+    "firewall_exposure": 3,
+    "iam_privesc": 9,
+    "impossible_travel": 2,
+    "insider_exfil": 2,
+    "insider_staging": 1,
+    "insider_threat": 24,
+    "lateral_role_chain": 1,
+    "network_exfiltration": 4,
+    "port_scan": 40,
+    "s3_exfiltration": 18,
+    "secret_harvesting": 6,
+    "serverless_abuse": 1,
+    "supply_chain_abuse": 8
+  },
+  "suppressed_cloudtrail_actions_during_gap": 2,
+  "world_state_mutations": {
+    "rogue_iam_users": [
+      "svc-ops-backup",
+      "svc-shadow-audit"
+    ],
+    "rogue_iam_roles": [
+      "ci-shadow-deploy"
+    ],
+    "attached_admin_principals": [
+      "svc-ops-backup"
+    ],
+    "open_security_groups": [
+      "sg-084a1c2e9f002002"
+    ],
+    "shared_snapshots": {
+      "novafin-prod-rds-snap-20261214": "991827364551"
+    },
+    "deleted_snapshots": [
+      "novafin-prod-rds-snap-20261221"
+    ],
+    "scheduled_kms_deletions": [
+      "kms-55667788-aabb-ccdd-eeff-667788990011"
+    ],
+    "launched_ec2_instances": [
+      "i-0mine000000000000",
+      "i-0mine000000000001",
+      "i-0mine000000000002"
+    ],
+    "created_lambdas": [
+      "sys-metrics-worker"
+    ],
+    "bucket_versioning_suspended": [
+      "novafin-prod-backups"
+    ]
+  },
+  "file_sizes_bytes": {
+    "cloudtrail_records.ndjson.gz": 872887,
+    "employee_auth_endpoint.ndjson.gz": 53207,
+    "events.csv": 8747807,
+    "events.ndjson.gz": 1724880,
+    "ground_truth.csv": 889467,
+    "scenario_manifest.json": 34195,
+    "splits.json": 1327,
+    "vpc_flow_logs.csv": 644930
+  },
+  "total_size_mb": 12.368,
+  "strict_aws_key_prefixes": false
+}

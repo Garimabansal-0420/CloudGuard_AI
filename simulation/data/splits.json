@@ -1,0 +1,52 @@
+{
+  "strategy": "strict_chronological_no_future_leakage",
+  "boundaries_utc": {
+    "train_start": "2026-12-13T18:39:19Z",
+    "train_end_exclusive": "2026-12-22T00:00:00Z",
+    "validation_end_exclusive": "2026-12-25T00:00:00Z",
+    "test_end_inclusive": "2026-12-29T00:00:00Z"
+  },
+  "usage_note": "For unsupervised models (Isolation Forest, Autoencoder), filter train rows to is_anomaly == 0 using ground_truth.csv. For supervised models, train directly on the train window and keep SCEN-006 and SCEN-010 unseen in test.",
+  "splits": {
+    "train": {
+      "total": 8889,
+      "anomalies": 42,
+      "hard_negatives": 30,
+      "scenarios": [
+        "BEN-001",
+        "BEN-002",
+        "BEN-003",
+        "BEN-004",
+        "SCEN-001",
+        "SCEN-002",
+        "SCEN-003",
+        "SCEN-008"
+      ],
+      "anomaly_rate_pct": 0.472
+    },
+    "validation": {
+      "total": 4233,
+      "anomalies": 76,
+      "hard_negatives": 4,
+      "scenarios": [
+        "BEN-005",
+        "SCEN-004",
+        "SCEN-005",
+        "SCEN-009"
+      ],
+      "anomaly_rate_pct": 1.795
+    },
+    "test": {
+      "total": 1826,
+      "anomalies": 40,
+      "hard_negatives": 18,
+      "scenarios": [
+        "BEN-006",
+        "SCEN-006",
+        "SCEN-007",
+        "SCEN-010"
+      ],
+      "anomaly_rate_pct": 2.191
+    }
+  }
+}

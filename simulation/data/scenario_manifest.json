@@ -1,0 +1,932 @@
+{
+  "company": "NovaFin Cloud Technologies Pvt. Ltd.",
+  "aws_account_id": "482917365014",
+  "seed": 42,
+  "days": 14,
+  "cloudtrail_gap_windows": [
+    {
+      "start": "2026-12-21T21:03:00Z",
+      "end": "2026-12-21T21:31:00Z",
+      "scenario_id": "SCEN-003"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "BEN-001",
+      "title": "Late-night on-call SRE incident remediation",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "emp-201"
+      ],
+      "start_time": "2026-12-15T20:45:00Z",
+      "end_time": "2026-12-15T21:07:00Z",
+      "event_count": 5,
+      "event_ids": [
+        "evt-0002849",
+        "evt-0002850",
+        "evt-0002851",
+        "evt-0002852",
+        "evt-0002853"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Legitimate DevOps engineer connects over corporate WireGuard VPN at 02:15 IST to inspect logs and restart an EC2 API node.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "BEN-002",
+      "title": "Authorized quarterly cloud security audit scan",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "svc-005"
+      ],
+      "start_time": "2026-12-18T06:00:00Z",
+      "end_time": "2026-12-18T06:16:00Z",
+      "event_count": 8,
+      "event_ids": [
+        "evt-0005754",
+        "evt-0005755",
+        "evt-0005756",
+        "evt-0005759",
+        "evt-0005762",
+        "evt-0005765",
+        "evt-0005767",
+        "evt-0005769"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Scheduled ScoutSuite audit enumerates IAM policies, S3 buckets, and EC2 security groups across primary and DR regions.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "BEN-003",
+      "title": "High-volume nightly analytics ETL sync",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "svc-002"
+      ],
+      "start_time": "2026-12-19T20:30:00Z",
+      "end_time": "2026-12-19T20:48:00Z",
+      "event_count": 11,
+      "event_ids": [
+        "evt-0007263",
+        "evt-0007264",
+        "evt-0007265",
+        "evt-0007266",
+        "evt-0007268",
+        "evt-0007269",
+        "evt-0007270",
+        "evt-0007271",
+        "evt-0007272",
+        "evt-0007273",
+        "evt-0007267"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Routine high-throughput S3 data pipeline transfers ~350 MB internally from warehouse buckets at 02:00 IST.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "BEN-004",
+      "title": "Intern onboarding login typos and AccessDenied calls",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "emp-602"
+      ],
+      "start_time": "2026-12-21T05:06:00Z",
+      "end_time": "2026-12-21T05:18:00Z",
+      "event_count": 6,
+      "event_ids": [
+        "evt-0007521",
+        "evt-0007522",
+        "evt-0007523",
+        "evt-0007524",
+        "evt-0007527",
+        "evt-0007529"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "New intern mistypes SSO password twice from office Wi-Fi, succeeds with MFA, then accidentally tries listing a restricted HR bucket.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "BEN-005",
+      "title": "Scheduled Terraform IAM and Security Group maintenance",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "emp-203"
+      ],
+      "start_time": "2026-12-23T09:30:00Z",
+      "end_time": "2026-12-23T09:44:00Z",
+      "event_count": 4,
+      "event_ids": [
+        "evt-0010983",
+        "evt-0010999",
+        "evt-0011012",
+        "evt-0011022"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Approved daytime infrastructure change modifies application security group egress and updates a staging IAM policy.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "BEN-006",
+      "title": "Finance month-end invoice reconciliation burst",
+      "kind": "benign_confounder",
+      "severity": "Low",
+      "mitre_techniques": [],
+      "target_users": [
+        "emp-402"
+      ],
+      "start_time": "2026-12-25T10:30:00Z",
+      "end_time": "2026-12-25T10:55:00Z",
+      "event_count": 18,
+      "event_ids": [
+        "evt-0014068",
+        "evt-0014072",
+        "evt-0014079",
+        "evt-0014085",
+        "evt-0014089",
+        "evt-0014091",
+        "evt-0014095",
+        "evt-0014096",
+        "evt-0014102",
+        "evt-0014107",
+        "evt-0014110",
+        "evt-0014116",
+        "evt-0014121",
+        "evt-0014127",
+        "evt-0014132",
+        "evt-0014133",
+        "evt-0014135",
+        "evt-0014140"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Legitimate daytime read surge by Finance user on novafin-finance-invoices from corporate office during close week.",
+      "metadata": {},
+      "playbooks": []
+    },
+    {
+      "scenario_id": "SCEN-001",
+      "title": "Credential stuffing and impossible travel takeover",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1110.004",
+        "T1078.004",
+        "T1530"
+      ],
+      "target_users": [
+        "emp-401"
+      ],
+      "start_time": "2026-12-17T08:30:00Z",
+      "end_time": "2026-12-17T08:50:00Z",
+      "event_count": 21,
+      "event_ids": [
+        "evt-0004843",
+        "evt-0004845",
+        "evt-0004846",
+        "evt-0004848",
+        "evt-0004850",
+        "evt-0004852",
+        "evt-0004853",
+        "evt-0004854",
+        "evt-0004857",
+        "evt-0004862",
+        "evt-0004864",
+        "evt-0004867",
+        "evt-0004871",
+        "evt-0004872",
+        "evt-0004878",
+        "evt-0004879",
+        "evt-0004881",
+        "evt-0004886",
+        "evt-0004896",
+        "evt-0004901",
+        "evt-0004910"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Distributed password spray against multiple employees followed by successful login to a Finance account from Bucharest 4 minutes after a Mumbai office login, then sensitive invoice and payroll access.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1110.004",
+          "name": "Brute Force: Credential Stuffing",
+          "tactic": "Credential Access",
+          "resolution_steps": [
+            "Block offending source IPs and ASNs at the WAF or identity provider rate limiter.",
+            "Enforce phishing-resistant MFA on all console users.",
+            "Check if any targeted account succeeded immediately after the spray window.",
+            "Reset passwords for any accounts that appeared in breach alerts or showed unusual login timing."
+          ]
+        },
+        {
+          "technique_id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactic": "Initial Access / Privilege Escalation",
+          "resolution_steps": [
+            "Deactivate the compromised access key immediately using aws iam update-access-key with status Inactive.",
+            "Rotate credentials and inspect IAM credential report for newly minted keys.",
+            "Search CloudTrail for AssumeRole chains initiated by the key.",
+            "Restrict IAM principals with source IP and MFA condition keys."
+          ]
+        },
+        {
+          "technique_id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactic": "Collection",
+          "resolution_steps": [
+            "Block public access and apply temporary deny policy on affected buckets for the actor principal.",
+            "Inventory every S3 object accessed by the session using S3 data events.",
+            "Check outbound VPC Flow Logs and endpoint transfer logs for staging or upload destinations.",
+            "Notify data protection and legal teams if regulated PII or financial records left the boundary."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-002",
+      "title": "Leaked IAM access key recon and privilege escalation",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1552.001",
+        "T1078.004",
+        "T1580",
+        "T1098",
+        "T1098.003"
+      ],
+      "target_users": [
+        "emp-103"
+      ],
+      "start_time": "2026-12-18T21:42:00Z",
+      "end_time": "2026-12-18T22:00:00Z",
+      "event_count": 9,
+      "event_ids": [
+        "evt-0007060",
+        "evt-0007062",
+        "evt-0007067",
+        "evt-0007069",
+        "evt-0007070",
+        "evt-0007071",
+        "evt-0007072",
+        "evt-0007073",
+        "evt-0007074"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Developer static key abused from anonymous proxy exit node to enumerate IAM/S3/EC2, create backdoor user svc-ops-backup, mint a new access key, and attach AdministratorAccess.",
+      "metadata": {
+        "backdoor_user": "svc-ops-backup",
+        "backdoor_key": "SIMKIAPX7PVDNYN3XGVO"
+      },
+      "playbooks": [
+        {
+          "technique_id": "T1552.001",
+          "name": "Unsecured Credentials: Credentials In Files",
+          "tactic": "Credential Access",
+          "resolution_steps": [
+            "Disable and delete the leaked key pair immediately.",
+            "Scan git history and developer workstations for exposed credentials.",
+            "Replace long-lived IAM user keys with short-lived IAM Identity Center or STS AssumeRole tokens.",
+            "Review all API calls made with the key since creation."
+          ]
+        },
+        {
+          "technique_id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactic": "Initial Access / Privilege Escalation",
+          "resolution_steps": [
+            "Deactivate the compromised access key immediately using aws iam update-access-key with status Inactive.",
+            "Rotate credentials and inspect IAM credential report for newly minted keys.",
+            "Search CloudTrail for AssumeRole chains initiated by the key.",
+            "Restrict IAM principals with source IP and MFA condition keys."
+          ]
+        },
+        {
+          "technique_id": "T1580",
+          "name": "Cloud Infrastructure Discovery",
+          "tactic": "Discovery",
+          "resolution_steps": [
+            "Correlate discovery calls with preceding authentication or key-usage anomalies.",
+            "Tighten least-privilege IAM policies to deny unnecessary List and Describe actions.",
+            "Enable GuardDuty alerts for anomalous IAM discovery behavior.",
+            "Monitor subsequent privilege escalation or data access calls in the same session."
+          ]
+        },
+        {
+          "technique_id": "T1098",
+          "name": "Account Manipulation",
+          "tactic": "Persistence / Privilege Escalation",
+          "resolution_steps": [
+            "Detach unauthorized policies and delete rogue IAM users, roles, or access keys.",
+            "Validate whether any trust policy allows external AWS account assumption.",
+            "Require IAM permission boundaries and Service Control Policies for privileged writes.",
+            "Review approval tickets for legitimate Terraform or CI changes during the same window."
+          ]
+        },
+        {
+          "technique_id": "T1098.003",
+          "name": "Account Manipulation: Additional Cloud Roles",
+          "tactic": "Persistence / Privilege Escalation",
+          "resolution_steps": [
+            "Immediately run aws iam detach-user-policy or detach-role-policy to remove AdministratorAccess.",
+            "Inspect all actions executed after the privilege escalation timestamp.",
+            "Enable AWS Organizations SCP guardrails preventing non-pipeline IAM privilege grants.",
+            "Rotate all credentials in the affected AWS account."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-008",
+      "title": "Cross-role AssumeRole chaining and Secrets Manager dumping",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1550.001",
+        "T1555.006"
+      ],
+      "target_users": [
+        "emp-106"
+      ],
+      "start_time": "2026-12-20T17:36:00Z",
+      "end_time": "2026-12-20T17:50:00Z",
+      "event_count": 7,
+      "event_ids": [
+        "evt-0007413",
+        "evt-0007414",
+        "evt-0007415",
+        "evt-0007416",
+        "evt-0007417",
+        "evt-0007418",
+        "evt-0007419"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Compromised developer session assumes NovaFinProdDeployRole from an external relay IP and reads every production payment, ledger, and KYC API secret.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1550.001",
+          "name": "Use Alternate Authentication Material: Application Access Token",
+          "tactic": "Defense Evasion / Lateral Movement",
+          "resolution_steps": [
+            "Tighten IAM role trust policies with strict Principal and ExternalId conditions.",
+            "Revoke active STS sessions across chained roles.",
+            "Alert on unexpected cross-role AssumeRole paths originating from non-standard IPs."
+          ]
+        },
+        {
+          "technique_id": "T1555.006",
+          "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+          "tactic": "Credential Access",
+          "resolution_steps": [
+            "Rotate every secret accessed by the principal in the affected session.",
+            "Restrict GetSecretValue and GetParametersByPath via resource tags and VPC endpoint policies.",
+            "Audit downstream payment, database, and vendor API logs for unauthorized use of stolen tokens."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-003",
+      "title": "Defense evasion with CloudTrail logging gap and MFA removal",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1562.006",
+        "T1562.008",
+        "T1098"
+      ],
+      "target_users": [
+        "emp-202"
+      ],
+      "start_time": "2026-12-21T21:00:00Z",
+      "end_time": "2026-12-21T21:36:00Z",
+      "event_count": 5,
+      "event_ids": [
+        "evt-0008873",
+        "evt-0008874",
+        "evt-0008875",
+        "evt-0008876",
+        "evt-0008877"
+      ],
+      "suppressed_during_trail_gap": [
+        "2026-12-21T21:07:00Z guardduty:UpdateDetector(enable=false)",
+        "2026-12-21T21:12:00Z iam:CreateUser(svc-shadow-audit)"
+      ],
+      "description": "Compromised SRE admin deactivates MFA, suspends CloudTrail logging for 28 minutes (real telemetry gap in CloudTrail stream), disables GuardDuty, and operates covertly visible only in VPC Flow and endpoint logs until logging resumes.",
+      "metadata": {
+        "cloudtrail_gap_start": "2026-12-21T21:03:00Z",
+        "cloudtrail_gap_end": "2026-12-21T21:31:00Z"
+      },
+      "playbooks": [
+        {
+          "technique_id": "T1562.006",
+          "name": "Impair Defenses: Indicator Blocking",
+          "tactic": "Defense Evasion",
+          "resolution_steps": [
+            "Re-enable GuardDuty detector and enforce hardware MFA via IAM policy.",
+            "Block DisableDetector and DeactivateMFADevice via SCP except for break-glass roles.",
+            "Treat the entire time window after defense impairment as high-confidence compromise.",
+            "Escalate to incident response lead and preserve immutable backup logs."
+          ]
+        },
+        {
+          "technique_id": "T1562.008",
+          "name": "Impair Defenses: Disable or Modify Cloud Logs",
+          "tactic": "Defense Evasion",
+          "resolution_steps": [
+            "Restart logging immediately using aws cloudtrail start-logging.",
+            "Cross-reference VPC Flow Logs, IdP logs, and endpoint telemetry during the CloudTrail gap window.",
+            "Apply SCP denying cloudtrail:StopLogging and cloudtrail:DeleteTrail to non-break-glass principals.",
+            "Enable CloudTrail log file validation and cross-account immutable log archival."
+          ]
+        },
+        {
+          "technique_id": "T1098",
+          "name": "Account Manipulation",
+          "tactic": "Persistence / Privilege Escalation",
+          "resolution_steps": [
+            "Detach unauthorized policies and delete rogue IAM users, roles, or access keys.",
+            "Validate whether any trust policy allows external AWS account assumption.",
+            "Require IAM permission boundaries and Service Control Policies for privileged writes.",
+            "Review approval tickets for legitimate Terraform or CI changes during the same window."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-004",
+      "title": "S3 PII bulk exfiltration and external RDS snapshot sharing",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1530",
+        "T1537",
+        "T1048"
+      ],
+      "target_users": [
+        "emp-204"
+      ],
+      "start_time": "2026-12-22T19:54:00Z",
+      "end_time": "2026-12-22T20:18:00Z",
+      "event_count": 24,
+      "event_ids": [
+        "evt-0010227",
+        "evt-0010228",
+        "evt-0010229",
+        "evt-0010230",
+        "evt-0010231",
+        "evt-0010232",
+        "evt-0010233",
+        "evt-0010234",
+        "evt-0010235",
+        "evt-0010236",
+        "evt-0010237",
+        "evt-0010238",
+        "evt-0010239",
+        "evt-0010240",
+        "evt-0010241",
+        "evt-0010242",
+        "evt-0010243",
+        "evt-0010244",
+        "evt-0010245",
+        "evt-0010246",
+        "evt-0010247",
+        "evt-0010248",
+        "evt-0010249",
+        "evt-0010250"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Compromised session bulk-downloads KYC PII and payroll objects, shares a production RDS snapshot with external account 991827364551, and exfiltrates ~480 MB to Frankfurt colocation host.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactic": "Collection",
+          "resolution_steps": [
+            "Block public access and apply temporary deny policy on affected buckets for the actor principal.",
+            "Inventory every S3 object accessed by the session using S3 data events.",
+            "Check outbound VPC Flow Logs and endpoint transfer logs for staging or upload destinations.",
+            "Notify data protection and legal teams if regulated PII or financial records left the boundary."
+          ]
+        },
+        {
+          "technique_id": "T1537",
+          "name": "Transfer Data to Cloud Account",
+          "tactic": "Exfiltration",
+          "resolution_steps": [
+            "Remove the external AWS account ID from snapshot restore permissions or bucket policies immediately.",
+            "Record the external account ID and initiate AWS Trust and Safety abuse reporting if needed.",
+            "Review all ModifySnapshotAttribute and PutBucketPolicy calls over the past 30 days.",
+            "Enforce Block Public Access and SCP restrictions on cross-account sharing."
+          ]
+        },
+        {
+          "technique_id": "T1048",
+          "name": "Exfiltration Over Alternative Protocol",
+          "tactic": "Exfiltration",
+          "resolution_steps": [
+            "Isolate the source host or revoke the offending session credentials.",
+            "Block the destination IP/ASN at egress firewall and proxy controls.",
+            "Quantify total outbound bytes from VPC Flow Logs to scope potential breach size.",
+            "Preserve endpoint command history and staged archive metadata for forensics."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-009",
+      "title": "Security group exposure and internal subnet TCP port scan",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1562.007",
+        "T1046"
+      ],
+      "target_users": [
+        "emp-205"
+      ],
+      "start_time": "2026-12-23T22:36:00Z",
+      "end_time": "2026-12-23T22:47:00Z",
+      "event_count": 43,
+      "event_ids": [
+        "evt-0011635",
+        "evt-0011636",
+        "evt-0011637",
+        "evt-0011643",
+        "evt-0011645",
+        "evt-0011646",
+        "evt-0011647",
+        "evt-0011648",
+        "evt-0011649",
+        "evt-0011650",
+        "evt-0011651",
+        "evt-0011653",
+        "evt-0011654",
+        "evt-0011655",
+        "evt-0011656",
+        "evt-0011657",
+        "evt-0011658",
+        "evt-0011659",
+        "evt-0011660",
+        "evt-0011661",
+        "evt-0011662",
+        "evt-0011663",
+        "evt-0011664",
+        "evt-0011665",
+        "evt-0011666",
+        "evt-0011667",
+        "evt-0011668",
+        "evt-0011669",
+        "evt-0011670",
+        "evt-0011671",
+        "evt-0011672",
+        "evt-0011673",
+        "evt-0011674",
+        "evt-0011675",
+        "evt-0011676",
+        "evt-0011677",
+        "evt-0011678",
+        "evt-0011679",
+        "evt-0011680",
+        "evt-0011681",
+        "evt-0011682",
+        "evt-0011683",
+        "evt-0011684"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Database security group opened to 0.0.0.0/0 on ports 22 and 5432, followed by rapid internal subnet SYN scanning from bastion ENI with repeated REJECT flows.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1562.007",
+          "name": "Impair Defenses: Disable or Modify Cloud Firewall",
+          "tactic": "Defense Evasion",
+          "resolution_steps": [
+            "Revoke the overly permissive 0.0.0.0/0 ingress rule immediately.",
+            "Inspect VPC Flow Logs for external connections to exposed ports (22, 3389, 5432).",
+            "Replace direct SSH exposure with AWS Systems Manager Session Manager.",
+            "Snapshot any host that accepted inbound traffic during exposure before remediation."
+          ]
+        },
+        {
+          "technique_id": "T1046",
+          "name": "Network Service Discovery",
+          "tactic": "Discovery",
+          "resolution_steps": [
+            "Quarantine the scanning host using an isolation security group.",
+            "Review endpoint process logs for scanning tools or suspicious scripts.",
+            "Verify lateral movement targets did not accept authenticated sessions."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-005",
+      "title": "Multi-region GPU EC2 and Lambda cryptomining hijack",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1078.004",
+        "T1648",
+        "T1496"
+      ],
+      "target_users": [
+        "emp-108"
+      ],
+      "start_time": "2026-12-24T21:18:00Z",
+      "end_time": "2026-12-24T21:40:00Z",
+      "event_count": 9,
+      "event_ids": [
+        "evt-0013102",
+        "evt-0013103",
+        "evt-0013104",
+        "evt-0013105",
+        "evt-0013106",
+        "evt-0013107",
+        "evt-0013108",
+        "evt-0013109",
+        "evt-0013110"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Hijacked key launches expensive g5.2xlarge and p3.2xlarge instances in unused regions (eu-west-3, ap-northeast-1), creates an unauthorized Lambda worker, and opens outbound traffic to mining pool ports 3333/4444/14444.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1078.004",
+          "name": "Valid Accounts: Cloud Accounts",
+          "tactic": "Initial Access / Privilege Escalation",
+          "resolution_steps": [
+            "Deactivate the compromised access key immediately using aws iam update-access-key with status Inactive.",
+            "Rotate credentials and inspect IAM credential report for newly minted keys.",
+            "Search CloudTrail for AssumeRole chains initiated by the key.",
+            "Restrict IAM principals with source IP and MFA condition keys."
+          ]
+        },
+        {
+          "technique_id": "T1648",
+          "name": "Serverless Execution",
+          "tactic": "Execution",
+          "resolution_steps": [
+            "Disable concurrency or delete unauthorized Lambda functions after saving code artifacts.",
+            "Inspect the function execution role for overly broad IAM permissions.",
+            "Check CloudWatch Logs for outbound calls and secondary payloads."
+          ]
+        },
+        {
+          "technique_id": "T1496",
+          "name": "Resource Hijacking",
+          "tactic": "Impact",
+          "resolution_steps": [
+            "Terminate unauthorized EC2 instances across all regions immediately.",
+            "Block outbound traffic to known mining pool ports (3333, 4444, 14444).",
+            "Apply SCP region restrictions to deny launches outside approved business regions.",
+            "Set AWS Budgets anomaly alerts for sudden GPU spend spikes."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-006",
+      "title": "Malicious insider gradual pre-resignation exfiltration",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1078",
+        "T1530",
+        "T1074.001",
+        "T1567"
+      ],
+      "target_users": [
+        "emp-304"
+      ],
+      "start_time": "2026-12-25T15:00:00Z",
+      "end_time": "2026-12-27T17:18:00Z",
+      "event_count": 27,
+      "event_ids": [
+        "evt-0014509",
+        "evt-0014511",
+        "evt-0014512",
+        "evt-0014513",
+        "evt-0014713",
+        "evt-0014714",
+        "evt-0014715",
+        "evt-0014716",
+        "evt-0014717",
+        "evt-0014718",
+        "evt-0014719",
+        "evt-0014720",
+        "evt-0014934",
+        "evt-0014935",
+        "evt-0014936",
+        "evt-0014937",
+        "evt-0014938",
+        "evt-0014939",
+        "evt-0014940",
+        "evt-0014941",
+        "evt-0014942",
+        "evt-0014943",
+        "evt-0014944",
+        "evt-0014945",
+        "evt-0014946",
+        "evt-0014947",
+        "evt-0014948"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Legitimate DataAnalyst uses corporate office IP and valid SSO/MFA (zero failed logins) over 3 evenings to pivot out-of-department into HR/payroll buckets, tar-compress files locally, and upload via curl to external storage.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1078",
+          "name": "Valid Accounts",
+          "tactic": "Initial Access / Persistence",
+          "resolution_steps": [
+            "Revoke active IAM sessions by attaching an explicit Deny policy conditioned on aws:TokenIssueTime.",
+            "Force immediate password reset and re-enrollment of hardware or TOTP MFA.",
+            "Audit recent CloudTrail events for the principal across all AWS regions.",
+            "Confirm login IP and device fingerprint with the employee through an out-of-band channel."
+          ]
+        },
+        {
+          "technique_id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactic": "Collection",
+          "resolution_steps": [
+            "Block public access and apply temporary deny policy on affected buckets for the actor principal.",
+            "Inventory every S3 object accessed by the session using S3 data events.",
+            "Check outbound VPC Flow Logs and endpoint transfer logs for staging or upload destinations.",
+            "Notify data protection and legal teams if regulated PII or financial records left the boundary."
+          ]
+        },
+        {
+          "technique_id": "T1074.001",
+          "name": "Data Staged: Local Data Staging",
+          "tactic": "Collection",
+          "resolution_steps": [
+            "Preserve workstation artifacts and list recently created archives.",
+            "Correlate archive creation with preceding cloud storage downloads.",
+            "Verify business justification with the employee manager before taking disciplinary action.",
+            "Enable DLP policies monitoring archive creation from restricted directories."
+          ]
+        },
+        {
+          "technique_id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "tactic": "Exfiltration",
+          "resolution_steps": [
+            "Review HTTPS egress volume, destination domains, and process command telemetry.",
+            "Revoke access to restricted buckets and rotate potentially exposed dataset keys.",
+            "Enforce CASB or egress allow-listing for bulk uploads from corporate endpoints."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-007",
+      "title": "Ransomware preparation: KMS key deletion and backup sabotage",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1485",
+        "T1486",
+        "T1490"
+      ],
+      "target_users": [
+        "emp-201"
+      ],
+      "start_time": "2026-12-25T20:24:00Z",
+      "end_time": "2026-12-25T20:37:00Z",
+      "event_count": 5,
+      "event_ids": [
+        "evt-0014567",
+        "evt-0014568",
+        "evt-0014569",
+        "evt-0014570",
+        "evt-0014571"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Attacker suspends S3 versioning on novafin-prod-backups, deletes backup archives and an RDS snapshot, and schedules deletion of backup KMS key.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1485",
+          "name": "Data Destruction",
+          "tactic": "Impact",
+          "resolution_steps": [
+            "Lock backup buckets with Object Lock compliance mode and MFA Delete.",
+            "Assess restore viability from immutable cross-account backups.",
+            "Revoke write and delete permissions for the offending session immediately."
+          ]
+        },
+        {
+          "technique_id": "T1486",
+          "name": "Data Encrypted for Impact",
+          "tactic": "Impact",
+          "resolution_steps": [
+            "Cancel pending KMS key deletion immediately via aws kms cancel-key-deletion.",
+            "Add key policy guardrails prohibiting ScheduleKeyDeletion outside break-glass quorum.",
+            "Audit all keys and encrypted volumes touched during the incident window."
+          ]
+        },
+        {
+          "technique_id": "T1490",
+          "name": "Inhibit System Recovery",
+          "tactic": "Impact",
+          "resolution_steps": [
+            "Re-enable S3 bucket versioning and restore snapshot copies from cold backup account.",
+            "Enforce AWS Backup Vault Lock to prevent deletion by compromised admin roles."
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCEN-010",
+      "title": "Unseen test-set CI/CD supply-chain token abuse",
+      "kind": "attack",
+      "severity": "High",
+      "mitre_techniques": [
+        "T1195",
+        "T1098",
+        "T1555.006",
+        "T1530"
+      ],
+      "target_users": [
+        "svc-001"
+      ],
+      "start_time": "2026-12-25T22:06:00Z",
+      "end_time": "2026-12-25T22:22:00Z",
+      "event_count": 8,
+      "event_ids": [
+        "evt-0014579",
+        "evt-0014580",
+        "evt-0014581",
+        "evt-0014582",
+        "evt-0014583",
+        "evt-0014584",
+        "evt-0014585",
+        "evt-0014586"
+      ],
+      "suppressed_during_trail_gap": [],
+      "description": "Placed strictly in the held-out test split: automated CI role suddenly runs from a foreign residential IP instead of managed CI runners, creates a shadow role, reads production secrets, and pulls payroll/KYC objects.",
+      "metadata": {},
+      "playbooks": [
+        {
+          "technique_id": "T1195",
+          "name": "Supply Chain Compromise",
+          "tactic": "Initial Access",
+          "resolution_steps": [
+            "Revoke OIDC federation or static tokens tied to the compromised pipeline.",
+            "Restrict CI IAM role trust policies to verified repository subjects and expected runner IP ranges.",
+            "Audit recent commits, workflow files, and deployed artifacts for tampering.",
+            "Rotate all deployment secrets reachable by the CI role."
+          ]
+        },
+        {
+          "technique_id": "T1098",
+          "name": "Account Manipulation",
+          "tactic": "Persistence / Privilege Escalation",
+          "resolution_steps": [
+            "Detach unauthorized policies and delete rogue IAM users, roles, or access keys.",
+            "Validate whether any trust policy allows external AWS account assumption.",
+            "Require IAM permission boundaries and Service Control Policies for privileged writes.",
+            "Review approval tickets for legitimate Terraform or CI changes during the same window."
+          ]
+        },
+        {
+          "technique_id": "T1555.006",
+          "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+          "tactic": "Credential Access",
+          "resolution_steps": [
+            "Rotate every secret accessed by the principal in the affected session.",
+            "Restrict GetSecretValue and GetParametersByPath via resource tags and VPC endpoint policies.",
+            "Audit downstream payment, database, and vendor API logs for unauthorized use of stolen tokens."
+          ]
+        },
+        {
+          "technique_id": "T1530",
+          "name": "Data from Cloud Storage",
+          "tactic": "Collection",
+          "resolution_steps": [
+            "Block public access and apply temporary deny policy on affected buckets for the actor principal.",
+            "Inventory every S3 object accessed by the session using S3 data events.",
+            "Check outbound VPC Flow Logs and endpoint transfer logs for staging or upload destinations.",
+            "Notify data protection and legal teams if regulated PII or financial records left the boundary."
+          ]
+        }
+      ]
+    }
+  ]
+}
