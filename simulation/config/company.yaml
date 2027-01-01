@@ -1,0 +1,440 @@
+company:
+  name: "NovaFin Cloud Technologies Pvt. Ltd."
+  domain: "novafin-cloud.example"
+  aws_account_id: "482917365014"
+  external_attacker_account_id: "991827364551"
+  primary_region: "ap-south-1"
+  secondary_region: "us-east-1"
+  timezone_name: "IST"
+  timezone_offset_minutes: 330
+  simulation_start_date: "2026-12-14"
+  default_days: 14
+  vpc_id: "vpc-0a42f19c8e7b31002"
+  vpc_cidr: "10.42.0.0/16"
+  cloudtrail_name: "novafin-org-management-trail"
+  guardduty_detector_id: "gd7a9c2e4b1083f5d6e2a1c4b9f08e31"
+
+network:
+  internal_subnets:
+    app:
+      cidr_prefix: "10.42.10."
+      eni: "eni-0f1a2b3c4d5e60101"
+      role: "application"
+    data:
+      cidr_prefix: "10.42.20."
+      eni: "eni-0f1a2b3c4d5e60202"
+      role: "database"
+    bastion:
+      cidr_prefix: "10.42.30."
+      eni: "eni-0f1a2b3c4d5e60303"
+      role: "bastion"
+    etl:
+      cidr_prefix: "10.42.40."
+      eni: "eni-0f1a2b3c4d5e60404"
+      role: "data_pipeline"
+
+  office_locations:
+    bengaluru_hq:
+      ips: ["198.51.100.10", "198.51.100.11"]
+      country: "IN"
+      city: "Bengaluru"
+      asn: "AS17488"
+      org: "NovaFin HQ Fiber"
+      lat: 12.9716
+      lon: 77.5946
+      ip_scope: "corporate_office"
+    mumbai_office:
+      ips: ["198.51.100.20"]
+      country: "IN"
+      city: "Mumbai"
+      asn: "AS17488"
+      org: "NovaFin Mumbai Fiber"
+      lat: 19.0760
+      lon: 72.8777
+      ip_scope: "corporate_office"
+
+  vpn_gateways:
+    - ip: "198.51.100.50"
+      country: "IN"
+      city: "Bengaluru"
+      asn: "AS16509"
+      org: "NovaFin WireGuard AP-South"
+      lat: 12.9716
+      lon: 77.5946
+      ip_scope: "corporate_vpn"
+    - ip: "198.51.100.51"
+      country: "IN"
+      city: "Mumbai"
+      asn: "AS16509"
+      org: "NovaFin WireGuard Mumbai"
+      lat: 19.0760
+      lon: 72.8777
+      ip_scope: "corporate_vpn"
+
+  ci_runner_ips:
+    - ip: "192.0.2.41"
+      country: "US"
+      city: "Ashburn"
+      asn: "AS8075"
+      org: "CI Managed Runners"
+      lat: 39.0438
+      lon: -77.4874
+      ip_scope: "ci_runner"
+    - ip: "192.0.2.42"
+      country: "SG"
+      city: "Singapore"
+      asn: "AS8075"
+      org: "CI Managed Runners"
+      lat: 1.3521
+      lon: 103.8198
+      ip_scope: "ci_runner"
+
+  external_threat_ips:
+    eastern_eu_vps:
+      ip: "203.0.113.17"
+      country: "RO"
+      city: "Bucharest"
+      asn: "AS20473"
+      org: "SimVPS Hosting"
+      lat: 44.4268
+      lon: 26.1025
+      ip_scope: "external_hosting"
+    tor_exit_node:
+      ip: "203.0.113.66"
+      country: "NL"
+      city: "Amsterdam"
+      asn: "AS60729"
+      org: "SimPrivacy Exit Relay"
+      lat: 52.3676
+      lon: 4.9041
+      ip_scope: "anonymous_proxy"
+    bulletproof_proxy:
+      ip: "203.0.113.91"
+      country: "RU"
+      city: "Saint Petersburg"
+      asn: "AS49505"
+      org: "SimCloud Relay"
+      lat: 59.9311
+      lon: 30.3609
+      ip_scope: "anonymous_proxy"
+    exfil_drop_host:
+      ip: "203.0.113.120"
+      country: "DE"
+      city: "Frankfurt"
+      asn: "AS24940"
+      org: "SimColocation GmbH"
+      lat: 50.1109
+      lon: 8.6821
+      ip_scope: "external_hosting"
+    mining_pool_host:
+      ip: "203.0.113.144"
+      country: "SC"
+      city: "Victoria"
+      asn: "AS398101"
+      org: "SimPool Relay"
+      lat: -4.6191
+      lon: 55.4513
+      ip_scope: "external_hosting"
+    foreign_residential:
+      ip: "203.0.113.188"
+      country: "BR"
+      city: "Sao Paulo"
+      asn: "AS28573"
+      org: "SimBroadband LATAM"
+      lat: -23.5505
+      lon: -46.6333
+      ip_scope: "isp_domestic"
+    credential_spray_pool:
+      - ip: "203.0.113.201"
+        country: "UA"
+        city: "Kyiv"
+        asn: "AS43350"
+        org: "SimHost UA"
+        lat: 50.4501
+        lon: 30.5234
+        ip_scope: "external_hosting"
+      - ip: "203.0.113.202"
+        country: "VN"
+        city: "Ho Chi Minh City"
+        asn: "AS45899"
+        org: "SimNet VN"
+        lat: 10.8231
+        lon: 106.6297
+        ip_scope: "anonymous_proxy"
+      - ip: "203.0.113.203"
+        country: "MD"
+        city: "Chisinau"
+        asn: "AS1547"
+        org: "SimRelay MD"
+        lat: 47.0105
+        lon: 28.8638
+        ip_scope: "external_hosting"
+    aws_service_endpoint_ips:
+      s3: "192.0.2.10"
+      iam: "192.0.2.11"
+      sts: "192.0.2.12"
+      ec2: "192.0.2.13"
+      cloudwatch: "192.0.2.14"
+      secretsmanager: "192.0.2.15"
+      github_saas: "192.0.2.25"
+      slack_saas: "192.0.2.26"
+      docs_saas: "192.0.2.27"
+
+  domestic_isp_cities:
+    - {city: "Bengaluru", country: "IN", asn: "AS24560", org: "SimTel Broadband", lat: 12.9716, lon: 77.5946}
+    - {city: "Mumbai", country: "IN", asn: "AS55836", org: "SimJio Fiber", lat: 19.0760, lon: 72.8777}
+    - {city: "Hyderabad", country: "IN", asn: "AS133661", org: "SimACT Fibernet", lat: 17.3850, lon: 78.4867}
+    - {city: "Pune", country: "IN", asn: "AS24560", org: "SimTel Broadband", lat: 18.5204, lon: 73.8567}
+    - {city: "Gurugram", country: "IN", asn: "AS55836", org: "SimJio Fiber", lat: 28.4595, lon: 77.0266}
+
+resources:
+  buckets:
+    - name: "novafin-eng-artifacts"
+      sensitivity: "internal"
+      allowed_roles: ["Developer", "DevOps", "Intern", "ServiceCI"]
+      region: "ap-south-1"
+    - name: "novafin-staging-logs"
+      sensitivity: "internal"
+      allowed_roles: ["Developer", "DevOps", "DataAnalyst", "Intern", "ServiceCI", "ServiceETL", "ServiceAudit"]
+      region: "ap-south-1"
+    - name: "novafin-analytics-warehouse"
+      sensitivity: "confidential"
+      allowed_roles: ["DataAnalyst", "DevOps", "ServiceETL"]
+      region: "ap-south-1"
+    - name: "novafin-finance-invoices"
+      sensitivity: "confidential"
+      allowed_roles: ["Finance", "ServiceBilling"]
+      region: "ap-south-1"
+    - name: "novafin-hr-records"
+      sensitivity: "restricted"
+      allowed_roles: ["HR"]
+      region: "ap-south-1"
+    - name: "novafin-prod-kyc-pii"
+      sensitivity: "restricted"
+      allowed_roles: ["DevOps", "ServiceETL"]
+      region: "ap-south-1"
+    - name: "novafin-prod-payroll"
+      sensitivity: "restricted"
+      allowed_roles: ["Finance", "HR"]
+      region: "ap-south-1"
+    - name: "novafin-prod-backups"
+      sensitivity: "restricted"
+      allowed_roles: ["DevOps", "ServiceBackup"]
+      region: "ap-south-1"
+    - name: "novafin-cloudtrail-logs"
+      sensitivity: "restricted"
+      allowed_roles: ["DevOps", "ServiceAudit"]
+      region: "ap-south-1"
+    - name: "novafin-public-assets"
+      sensitivity: "public"
+      allowed_roles: ["Developer", "DevOps", "DataAnalyst", "Finance", "HR", "Intern", "ServiceCI"]
+      region: "ap-south-1"
+
+  ec2_instances:
+    - {id: "i-0a1b2c3d4e5f00101", ip: "10.42.10.11", role: "api-server", subnet: "app", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00102", ip: "10.42.10.12", role: "api-server", subnet: "app", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00103", ip: "10.42.10.13", role: "payments-worker", subnet: "app", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00201", ip: "10.42.20.21", role: "postgres-primary", subnet: "data", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00202", ip: "10.42.20.22", role: "postgres-replica", subnet: "data", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00301", ip: "10.42.30.10", role: "ops-bastion", subnet: "bastion", region: "ap-south-1"}
+    - {id: "i-0a1b2c3d4e5f00401", ip: "10.42.40.15", role: "etl-runner", subnet: "etl", region: "ap-south-1"}
+
+  security_groups:
+    - {id: "sg-084a1c2e9f001001", name: "novafin-bastion-sg"}
+    - {id: "sg-084a1c2e9f002002", name: "novafin-db-sg"}
+    - {id: "sg-084a1c2e9f003003", name: "novafin-app-sg"}
+
+  rds_snapshots:
+    - {id: "novafin-prod-rds-snap-20261214", sensitivity: "restricted"}
+    - {id: "novafin-prod-rds-snap-20261221", sensitivity: "restricted"}
+    - {id: "novafin-staging-rds-snap-20261218", sensitivity: "internal"}
+
+  secrets:
+    - {name: "prod/payments/razorpay-key", sensitivity: "restricted"}
+    - {name: "prod/database/ledger-master", sensitivity: "restricted"}
+    - {name: "prod/kyc/vendor-api-token", sensitivity: "restricted"}
+    - {name: "staging/api/test-webhook", sensitivity: "internal"}
+
+  kms_keys:
+    - {id: "kms-11223344-aabb-ccdd-eeff-001122334455", alias: "alias/novafin-prod-data", sensitivity: "restricted"}
+    - {id: "kms-55667788-aabb-ccdd-eeff-667788990011", alias: "alias/novafin-backups", sensitivity: "restricted"}
+
+  iam_roles:
+    - {name: "NovaFinDevRole", sensitivity: "internal"}
+    - {name: "NovaFinDevOpsAdminRole", sensitivity: "restricted"}
+    - {name: "NovaFinDataAnalystRole", sensitivity: "confidential"}
+    - {name: "NovaFinFinanceRole", sensitivity: "confidential"}
+    - {name: "NovaFinHRRole", sensitivity: "restricted"}
+    - {name: "NovaFinInternReadOnlyRole", sensitivity: "internal"}
+    - {name: "NovaFinProdDeployRole", sensitivity: "restricted"}
+
+roles:
+  Developer:
+    work_hours_ist: [9, 19]
+    weekend_prob: 0.08
+    daily_events_range: [22, 36]
+    iam_role: "NovaFinDevRole"
+    mfa_rate: 0.94
+    primary_user_agents:
+      - "aws-cli/2.17.42 Python/3.12.4 Darwin/24.1.0 source/arm64"
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0"
+      - "Boto3/1.35.12 Botocore/1.35.12 Python/3.12.4"
+    normal_services: ["s3", "ec2", "logs", "lambda", "sts", "secretsmanager"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 12]
+      - ["s3", "ListBuckets", true, 8]
+      - ["s3", "GetObject", true, 24]
+      - ["s3", "PutObject", true, 10]
+      - ["ec2", "DescribeInstances", true, 12]
+      - ["logs", "FilterLogEvents", true, 14]
+      - ["logs", "GetLogEvents", true, 8]
+      - ["lambda", "Invoke", true, 6]
+      - ["secretsmanager", "GetSecretValue", true, 4]
+    network_dst_ips: ["192.0.2.10", "192.0.2.14", "192.0.2.25", "192.0.2.26", "10.42.10.11", "10.42.10.12"]
+
+  DevOps:
+    work_hours_ist: [9, 20]
+    weekend_prob: 0.16
+    daily_events_range: [26, 42]
+    iam_role: "NovaFinDevOpsAdminRole"
+    mfa_rate: 0.99
+    primary_user_agents:
+      - "aws-cli/2.17.42 Python/3.12.4 Linux/6.8.0"
+      - "Terraform/1.9.6 (+https://www.terraform.io) aws-sdk-go-v2/1.32.0"
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0"
+    normal_services: ["ec2", "iam", "s3", "cloudwatch", "logs", "kms", "rds", "sts"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 8]
+      - ["ec2", "DescribeInstances", true, 18]
+      - ["s3", "ListBuckets", true, 10]
+      - ["s3", "GetObject", true, 14]
+      - ["s3", "PutObject", true, 8]
+      - ["cloudwatch", "PutMetricData", false, 12]
+      - ["logs", "FilterLogEvents", true, 12]
+      - ["iam", "ListRoles", true, 8]
+      - ["iam", "ListUsers", true, 5]
+      - ["kms", "DescribeKey", true, 4]
+      - ["rds", "DescribeDBSnapshots", true, 5]
+    network_dst_ips: ["192.0.2.10", "192.0.2.11", "192.0.2.13", "192.0.2.14", "10.42.30.10", "10.42.10.11"]
+
+  DataAnalyst:
+    work_hours_ist: [10, 19]
+    weekend_prob: 0.05
+    daily_events_range: [18, 30]
+    iam_role: "NovaFinDataAnalystRole"
+    mfa_rate: 0.92
+    primary_user_agents:
+      - "Boto3/1.35.12 Botocore/1.35.12 Python/3.11.9"
+      - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0"
+    normal_services: ["s3", "logs", "sts"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 6]
+      - ["s3", "ListBuckets", true, 8]
+      - ["s3", "GetObject", true, 36]
+      - ["s3", "PutObject", true, 10]
+      - ["logs", "FilterLogEvents", true, 5]
+    network_dst_ips: ["192.0.2.10", "192.0.2.27", "10.42.40.15"]
+
+  Finance:
+    work_hours_ist: [9, 18]
+    weekend_prob: 0.03
+    daily_events_range: [14, 24]
+    iam_role: "NovaFinFinanceRole"
+    mfa_rate: 0.97
+    primary_user_agents:
+      - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0"
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/18.1"
+    normal_services: ["s3", "sts"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 4]
+      - ["s3", "ListBuckets", true, 6]
+      - ["s3", "GetObject", true, 26]
+      - ["s3", "PutObject", true, 10]
+    network_dst_ips: ["192.0.2.10", "192.0.2.27", "192.0.2.26"]
+
+  HR:
+    work_hours_ist: [9, 18]
+    weekend_prob: 0.02
+    daily_events_range: [12, 20]
+    iam_role: "NovaFinHRRole"
+    mfa_rate: 0.96
+    primary_user_agents:
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0"
+      - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Edg/131.0.0.0"
+    normal_services: ["s3", "sts"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 3]
+      - ["s3", "ListBuckets", true, 5]
+      - ["s3", "GetObject", true, 22]
+      - ["s3", "PutObject", true, 8]
+    network_dst_ips: ["192.0.2.10", "192.0.2.27", "192.0.2.26"]
+
+  Intern:
+    work_hours_ist: [10, 19]
+    weekend_prob: 0.04
+    daily_events_range: [14, 24]
+    iam_role: "NovaFinInternReadOnlyRole"
+    mfa_rate: 0.88
+    primary_user_agents:
+      - "aws-cli/2.17.42 Python/3.12.4 Darwin/24.1.0 source/arm64"
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0"
+    normal_services: ["s3", "logs", "sts"]
+    normal_actions:
+      - ["sts", "GetCallerIdentity", true, 8]
+      - ["s3", "ListBuckets", true, 12]
+      - ["s3", "GetObject", true, 24]
+      - ["logs", "FilterLogEvents", true, 8]
+    network_dst_ips: ["192.0.2.10", "192.0.2.25", "192.0.2.26"]
+
+employees:
+  # Developers (10)
+  - {id: "emp-101", username: "aarav.sharma", name: "Aarav Sharma", role: "Developer", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-102", username: "diya.patel", name: "Diya Patel", role: "Developer", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-103", username: "rohan.verma", name: "Rohan Verma", role: "Developer", dept: "Payments", office: "mumbai_office", home_city_idx: 1}
+  - {id: "emp-104", username: "ananya.iyer", name: "Ananya Iyer", role: "Developer", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 2}
+  - {id: "emp-105", username: "kabir.mehta", name: "Kabir Mehta", role: "Developer", dept: "Payments", office: "mumbai_office", home_city_idx: 3}
+  - {id: "emp-106", username: "meera.nair", name: "Meera Nair", role: "Developer", dept: "Platform", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-107", username: "vikram.joshi", name: "Vikram Joshi", role: "Developer", dept: "Platform", office: "bengaluru_hq", home_city_idx: 3}
+  - {id: "emp-108", username: "sneha.kulkarni", name: "Sneha Kulkarni", role: "Developer", dept: "Engineering", office: "mumbai_office", home_city_idx: 3}
+  - {id: "emp-109", username: "aditya.rao", name: "Aditya Rao", role: "Developer", dept: "Payments", office: "bengaluru_hq", home_city_idx: 2}
+  - {id: "emp-110", username: "priya.desai", name: "Priya Desai", role: "Developer", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 4}
+
+  # DevOps / SRE (5)
+  - {id: "emp-201", username: "siddharth.bose", name: "Siddharth Bose", role: "DevOps", dept: "SRE", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-202", username: "kavya.reddy", name: "Kavya Reddy", role: "DevOps", dept: "SRE", office: "bengaluru_hq", home_city_idx: 2}
+  - {id: "emp-203", username: "nikhil.kapoor", name: "Nikhil Kapoor", role: "DevOps", dept: "CloudSec", office: "mumbai_office", home_city_idx: 1}
+  - {id: "emp-204", username: "tanya.malhotra", name: "Tanya Malhotra", role: "DevOps", dept: "Platform", office: "bengaluru_hq", home_city_idx: 4}
+  - {id: "emp-205", username: "arjun.menon", name: "Arjun Menon", role: "DevOps", dept: "SRE", office: "mumbai_office", home_city_idx: 1}
+
+  # Data Analysts (5)
+  - {id: "emp-301", username: "neha.bansal", name: "Neha Bansal", role: "DataAnalyst", dept: "Analytics", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-302", username: "varun.khanna", name: "Varun Khanna", role: "DataAnalyst", dept: "Analytics", office: "mumbai_office", home_city_idx: 4}
+  - {id: "emp-303", username: "ishaan.guha", name: "Ishaan Guha", role: "DataAnalyst", dept: "RiskData", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-304", username: "pooja.saxena", name: "Pooja Saxena", role: "DataAnalyst", dept: "RiskData", office: "bengaluru_hq", home_city_idx: 3}
+  - {id: "emp-305", username: "rahul.tiwari", name: "Rahul Tiwari", role: "DataAnalyst", dept: "Analytics", office: "mumbai_office", home_city_idx: 1}
+
+  # Finance (4)
+  - {id: "emp-401", username: "ritika.agarwal", name: "Ritika Agarwal", role: "Finance", dept: "Finance", office: "mumbai_office", home_city_idx: 1}
+  - {id: "emp-402", username: "sanjay.chopra", name: "Sanjay Chopra", role: "Finance", dept: "Finance", office: "mumbai_office", home_city_idx: 1}
+  - {id: "emp-403", username: "divya.seth", name: "Divya Seth", role: "Finance", dept: "Finance", office: "bengaluru_hq", home_city_idx: 4}
+  - {id: "emp-404", username: "manish.goyal", name: "Manish Goyal", role: "Finance", dept: "Finance", office: "mumbai_office", home_city_idx: 3}
+
+  # HR (4)
+  - {id: "emp-501", username: "shreya.mishra", name: "Shreya Mishra", role: "HR", dept: "PeopleOps", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-502", username: "kiran.bhat", name: "Kiran Bhat", role: "HR", dept: "PeopleOps", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-503", username: "nisha.yadav", name: "Nisha Yadav", role: "HR", dept: "Talent", office: "mumbai_office", home_city_idx: 4}
+  - {id: "emp-504", username: "gautam.sinha", name: "Gautam Sinha", role: "HR", dept: "PeopleOps", office: "mumbai_office", home_city_idx: 1}
+
+  # Interns / Contractors (4)
+  - {id: "emp-601", username: "devansh.kumar", name: "Devansh Kumar", role: "Intern", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 0}
+  - {id: "emp-602", username: "ria.singh", name: "Ria Singh", role: "Intern", dept: "Analytics", office: "bengaluru_hq", home_city_idx: 4}
+  - {id: "emp-603", username: "harsh.jain", name: "Harsh Jain", role: "Intern", dept: "Platform", office: "mumbai_office", home_city_idx: 3}
+  - {id: "emp-604", username: "tanvi.kaur", name: "Tanvi Kaur", role: "Intern", dept: "Engineering", office: "bengaluru_hq", home_city_idx: 2}
+
+service_accounts:
+  - {id: "svc-001", username: "ci-deploy-role", role: "ServiceCI", dept: "Automation", ip_source: "ci_runner", user_agent: "aws-cli/2.17.42 Linux/6.8.0 (GitHubActions)", interval_hours: 6}
+  - {id: "svc-002", username: "etl-nightly-role", role: "ServiceETL", dept: "DataPlatform", ip_source: "internal_etl", user_agent: "Boto3/1.35.12 Botocore/1.35.12 Python/3.12.4", interval_hours: 4}
+  - {id: "svc-003", username: "billing-sync-role", role: "ServiceBilling", dept: "Finance", ip_source: "internal_app", user_agent: "aws-sdk-go-v2/1.32.0", interval_hours: 6}
+  - {id: "svc-004", username: "backup-lambda-role", role: "ServiceBackup", dept: "SRE", ip_source: "internal_data", user_agent: "Boto3/1.35.12 Botocore/1.35.12 (AWSLambda)", interval_hours: 8}
+  - {id: "svc-005", username: "security-audit-role", role: "ServiceAudit", dept: "CloudSec", ip_source: "internal_bastion", user_agent: "ScoutSuite/5.14 Boto3/1.35.12", interval_hours: 12}
+  - {id: "svc-006", username: "cloudguard-sensor-role", role: "ServiceAudit", dept: "CloudSec", ip_source: "internal_bastion", user_agent: "CloudGuardSensor/1.0 Python/3.12.4", interval_hours: 3}
