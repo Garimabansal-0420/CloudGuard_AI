@@ -1,0 +1,281 @@
+{
+  "T1078": {
+    "name": "Valid Accounts",
+    "tactic": "Initial Access / Persistence",
+    "severity": "High",
+    "summary": "Adversary or insider operates with legitimate credentials or session tokens.",
+    "resolution_steps": [
+      "Revoke active IAM sessions by attaching an explicit Deny policy conditioned on aws:TokenIssueTime.",
+      "Force immediate password reset and re-enrollment of hardware or TOTP MFA.",
+      "Audit recent CloudTrail events for the principal across all AWS regions.",
+      "Confirm login IP and device fingerprint with the employee through an out-of-band channel."
+    ]
+  },
+  "T1078.004": {
+    "name": "Valid Accounts: Cloud Accounts",
+    "tactic": "Initial Access / Privilege Escalation",
+    "severity": "High",
+    "summary": "Compromised IAM user, access key, or federated cloud account used from an anomalous IP or client.",
+    "resolution_steps": [
+      "Deactivate the compromised access key immediately using aws iam update-access-key with status Inactive.",
+      "Rotate credentials and inspect IAM credential report for newly minted keys.",
+      "Search CloudTrail for AssumeRole chains initiated by the key.",
+      "Restrict IAM principals with source IP and MFA condition keys."
+    ]
+  },
+  "T1110.004": {
+    "name": "Brute Force: Credential Stuffing",
+    "tactic": "Credential Access",
+    "severity": "Medium",
+    "summary": "Automated replay of stolen password pairs against SSO or AWS Console login endpoints.",
+    "resolution_steps": [
+      "Block offending source IPs and ASNs at the WAF or identity provider rate limiter.",
+      "Enforce phishing-resistant MFA on all console users.",
+      "Check if any targeted account succeeded immediately after the spray window.",
+      "Reset passwords for any accounts that appeared in breach alerts or showed unusual login timing."
+    ]
+  },
+  "T1552.001": {
+    "name": "Unsecured Credentials: Credentials In Files",
+    "tactic": "Credential Access",
+    "severity": "High",
+    "summary": "Long-lived access keys leaked via repositories, laptops, or config files and reused externally.",
+    "resolution_steps": [
+      "Disable and delete the leaked key pair immediately.",
+      "Scan git history and developer workstations for exposed credentials.",
+      "Replace long-lived IAM user keys with short-lived IAM Identity Center or STS AssumeRole tokens.",
+      "Review all API calls made with the key since creation."
+    ]
+  },
+  "T1580": {
+    "name": "Cloud Infrastructure Discovery",
+    "tactic": "Discovery",
+    "severity": "Medium",
+    "summary": "Rapid enumeration of IAM identities, S3 buckets, EC2 instances, or security policies.",
+    "resolution_steps": [
+      "Correlate discovery calls with preceding authentication or key-usage anomalies.",
+      "Tighten least-privilege IAM policies to deny unnecessary List and Describe actions.",
+      "Enable GuardDuty alerts for anomalous IAM discovery behavior.",
+      "Monitor subsequent privilege escalation or data access calls in the same session."
+    ]
+  },
+  "T1098": {
+    "name": "Account Manipulation",
+    "tactic": "Persistence / Privilege Escalation",
+    "severity": "High",
+    "summary": "Unauthorized creation of backdoor IAM users, roles, keys, or policy bindings.",
+    "resolution_steps": [
+      "Detach unauthorized policies and delete rogue IAM users, roles, or access keys.",
+      "Validate whether any trust policy allows external AWS account assumption.",
+      "Require IAM permission boundaries and Service Control Policies for privileged writes.",
+      "Review approval tickets for legitimate Terraform or CI changes during the same window."
+    ]
+  },
+  "T1098.003": {
+    "name": "Account Manipulation: Additional Cloud Roles",
+    "tactic": "Persistence / Privilege Escalation",
+    "severity": "High",
+    "summary": "Attacker attaches high-privilege managed policies such as AdministratorAccess to retain control.",
+    "resolution_steps": [
+      "Immediately run aws iam detach-user-policy or detach-role-policy to remove AdministratorAccess.",
+      "Inspect all actions executed after the privilege escalation timestamp.",
+      "Enable AWS Organizations SCP guardrails preventing non-pipeline IAM privilege grants.",
+      "Rotate all credentials in the affected AWS account."
+    ]
+  },
+  "T1562.006": {
+    "name": "Impair Defenses: Indicator Blocking",
+    "tactic": "Defense Evasion",
+    "severity": "High",
+    "summary": "Security controls such as MFA devices or GuardDuty detectors are disabled or weakened.",
+    "resolution_steps": [
+      "Re-enable GuardDuty detector and enforce hardware MFA via IAM policy.",
+      "Block DisableDetector and DeactivateMFADevice via SCP except for break-glass roles.",
+      "Treat the entire time window after defense impairment as high-confidence compromise.",
+      "Escalate to incident response lead and preserve immutable backup logs."
+    ]
+  },
+  "T1562.007": {
+    "name": "Impair Defenses: Disable or Modify Cloud Firewall",
+    "tactic": "Defense Evasion",
+    "severity": "High",
+    "summary": "Security groups or network ACLs opened to 0.0.0.0/0 on sensitive administrative or database ports.",
+    "resolution_steps": [
+      "Revoke the overly permissive 0.0.0.0/0 ingress rule immediately.",
+      "Inspect VPC Flow Logs for external connections to exposed ports (22, 3389, 5432).",
+      "Replace direct SSH exposure with AWS Systems Manager Session Manager.",
+      "Snapshot any host that accepted inbound traffic during exposure before remediation."
+    ]
+  },
+  "T1562.008": {
+    "name": "Impair Defenses: Disable or Modify Cloud Logs",
+    "tactic": "Defense Evasion",
+    "severity": "High",
+    "summary": "CloudTrail logging stopped, trail deleted, or logging bucket policy weakened to blind defenders.",
+    "resolution_steps": [
+      "Restart logging immediately using aws cloudtrail start-logging.",
+      "Cross-reference VPC Flow Logs, IdP logs, and endpoint telemetry during the CloudTrail gap window.",
+      "Apply SCP denying cloudtrail:StopLogging and cloudtrail:DeleteTrail to non-break-glass principals.",
+      "Enable CloudTrail log file validation and cross-account immutable log archival."
+    ]
+  },
+  "T1530": {
+    "name": "Data from Cloud Storage",
+    "tactic": "Collection",
+    "severity": "High",
+    "summary": "Bulk or out-of-role retrieval of restricted S3 objects containing PII, payroll, or financial records.",
+    "resolution_steps": [
+      "Block public access and apply temporary deny policy on affected buckets for the actor principal.",
+      "Inventory every S3 object accessed by the session using S3 data events.",
+      "Check outbound VPC Flow Logs and endpoint transfer logs for staging or upload destinations.",
+      "Notify data protection and legal teams if regulated PII or financial records left the boundary."
+    ]
+  },
+  "T1537": {
+    "name": "Transfer Data to Cloud Account",
+    "tactic": "Exfiltration",
+    "severity": "High",
+    "summary": "RDS snapshots, AMIs, or S3 bucket policies modified to share sensitive data with an external AWS account.",
+    "resolution_steps": [
+      "Remove the external AWS account ID from snapshot restore permissions or bucket policies immediately.",
+      "Record the external account ID and initiate AWS Trust and Safety abuse reporting if needed.",
+      "Review all ModifySnapshotAttribute and PutBucketPolicy calls over the past 30 days.",
+      "Enforce Block Public Access and SCP restrictions on cross-account sharing."
+    ]
+  },
+  "T1048": {
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactic": "Exfiltration",
+    "severity": "High",
+    "summary": "High-volume outbound data transfer to an external host over non-standard or unapproved destinations.",
+    "resolution_steps": [
+      "Isolate the source host or revoke the offending session credentials.",
+      "Block the destination IP/ASN at egress firewall and proxy controls.",
+      "Quantify total outbound bytes from VPC Flow Logs to scope potential breach size.",
+      "Preserve endpoint command history and staged archive metadata for forensics."
+    ]
+  },
+  "T1074.001": {
+    "name": "Data Staged: Local Data Staging",
+    "tactic": "Collection",
+    "severity": "Medium",
+    "summary": "Sensitive files compressed into local archives prior to off-network transfer.",
+    "resolution_steps": [
+      "Preserve workstation artifacts and list recently created archives.",
+      "Correlate archive creation with preceding cloud storage downloads.",
+      "Verify business justification with the employee manager before taking disciplinary action.",
+      "Enable DLP policies monitoring archive creation from restricted directories."
+    ]
+  },
+  "T1567": {
+    "name": "Exfiltration Over Web Service",
+    "tactic": "Exfiltration",
+    "severity": "High",
+    "summary": "Data uploaded externally using legitimate HTTPS tools or third-party cloud storage services.",
+    "resolution_steps": [
+      "Review HTTPS egress volume, destination domains, and process command telemetry.",
+      "Revoke access to restricted buckets and rotate potentially exposed dataset keys.",
+      "Enforce CASB or egress allow-listing for bulk uploads from corporate endpoints."
+    ]
+  },
+  "T1648": {
+    "name": "Serverless Execution",
+    "tactic": "Execution",
+    "severity": "High",
+    "summary": "Unauthorized Lambda function creation or invocation for persistence or compute abuse.",
+    "resolution_steps": [
+      "Disable concurrency or delete unauthorized Lambda functions after saving code artifacts.",
+      "Inspect the function execution role for overly broad IAM permissions.",
+      "Check CloudWatch Logs for outbound calls and secondary payloads."
+    ]
+  },
+  "T1496": {
+    "name": "Resource Hijacking",
+    "tactic": "Impact",
+    "severity": "High",
+    "summary": "Compute resources such as GPU EC2 instances or Lambda launched in unusual regions for cryptomining.",
+    "resolution_steps": [
+      "Terminate unauthorized EC2 instances across all regions immediately.",
+      "Block outbound traffic to known mining pool ports (3333, 4444, 14444).",
+      "Apply SCP region restrictions to deny launches outside approved business regions.",
+      "Set AWS Budgets anomaly alerts for sudden GPU spend spikes."
+    ]
+  },
+  "T1485": {
+    "name": "Data Destruction",
+    "tactic": "Impact",
+    "severity": "High",
+    "summary": "Destructive deletion of backups, RDS snapshots, or S3 object versioning suspension.",
+    "resolution_steps": [
+      "Lock backup buckets with Object Lock compliance mode and MFA Delete.",
+      "Assess restore viability from immutable cross-account backups.",
+      "Revoke write and delete permissions for the offending session immediately."
+    ]
+  },
+  "T1486": {
+    "name": "Data Encrypted for Impact",
+    "tactic": "Impact",
+    "severity": "High",
+    "summary": "KMS key deletion scheduling or re-encryption activity threatening data availability.",
+    "resolution_steps": [
+      "Cancel pending KMS key deletion immediately via aws kms cancel-key-deletion.",
+      "Add key policy guardrails prohibiting ScheduleKeyDeletion outside break-glass quorum.",
+      "Audit all keys and encrypted volumes touched during the incident window."
+    ]
+  },
+  "T1490": {
+    "name": "Inhibit System Recovery",
+    "tactic": "Impact",
+    "severity": "High",
+    "summary": "Suspending bucket versioning and deleting snapshots to prevent rollback after sabotage.",
+    "resolution_steps": [
+      "Re-enable S3 bucket versioning and restore snapshot copies from cold backup account.",
+      "Enforce AWS Backup Vault Lock to prevent deletion by compromised admin roles."
+    ]
+  },
+  "T1555.006": {
+    "name": "Credentials from Password Stores: Cloud Secrets Management Stores",
+    "tactic": "Credential Access",
+    "severity": "High",
+    "summary": "Harvesting production credentials from AWS Secrets Manager or SSM Parameter Store.",
+    "resolution_steps": [
+      "Rotate every secret accessed by the principal in the affected session.",
+      "Restrict GetSecretValue and GetParametersByPath via resource tags and VPC endpoint policies.",
+      "Audit downstream payment, database, and vendor API logs for unauthorized use of stolen tokens."
+    ]
+  },
+  "T1550.001": {
+    "name": "Use Alternate Authentication Material: Application Access Token",
+    "tactic": "Defense Evasion / Lateral Movement",
+    "severity": "High",
+    "summary": "Chaining STS AssumeRole tokens to move laterally into higher-privilege roles.",
+    "resolution_steps": [
+      "Tighten IAM role trust policies with strict Principal and ExternalId conditions.",
+      "Revoke active STS sessions across chained roles.",
+      "Alert on unexpected cross-role AssumeRole paths originating from non-standard IPs."
+    ]
+  },
+  "T1046": {
+    "name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "severity": "Medium",
+    "summary": "Internal subnet TCP port scanning characterized by rapid SYN probes and rejected flows.",
+    "resolution_steps": [
+      "Quarantine the scanning host using an isolation security group.",
+      "Review endpoint process logs for scanning tools or suspicious scripts.",
+      "Verify lateral movement targets did not accept authenticated sessions."
+    ]
+  },
+  "T1195": {
+    "name": "Supply Chain Compromise",
+    "tactic": "Initial Access",
+    "severity": "High",
+    "summary": "CI/CD deployment role token misused from an unexpected non-runner IP or off-schedule workflow.",
+    "resolution_steps": [
+      "Revoke OIDC federation or static tokens tied to the compromised pipeline.",
+      "Restrict CI IAM role trust policies to verified repository subjects and expected runner IP ranges.",
+      "Audit recent commits, workflow files, and deployed artifacts for tampering.",
+      "Rotate all deployment secrets reachable by the CI role."
+    ]
+  }
+}
