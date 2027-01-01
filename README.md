@@ -1,4 +1,4 @@
-## 📊 NetFlow v2 vs v3 Schema Specifications
+## 📊 NetFlow_v2 vs  Netflow_v3 Schema Specifications
 
 This repository contains the standardized feature schemas for network flow classification and preprocessing:
 
