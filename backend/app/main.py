@@ -204,7 +204,9 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         return _error_response(exc.status_code, exc.code, exc.message, exc.details)
 
     @app.exception_handler(RequestValidationError)
-    async def validation_error_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
+    async def validation_error_handler(
+        _request: Request, exc: RequestValidationError
+    ) -> JSONResponse:
         return _error_response(422, "validation_error", "Request validation failed", exc.errors())
 
     @app.exception_handler(StarletteHTTPException)

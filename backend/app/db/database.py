@@ -170,9 +170,7 @@ class DatabaseManager:
                 if version in applied:
                     continue
                 self._conn.executescript(sql)
-                self._conn.execute(
-                    "INSERT INTO schema_migrations (version) VALUES (?)", (version,)
-                )
+                self._conn.execute("INSERT INTO schema_migrations (version) VALUES (?)", (version,))
             self._conn.commit()
 
     @contextmanager

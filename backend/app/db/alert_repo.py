@@ -241,7 +241,9 @@ class AlertRepository:
             if existing is None:
                 return None
             new_assignee = assigned_to if assigned_to is not None else existing["assigned_to"]
-            new_note = resolution_note if resolution_note is not None else existing["resolution_note"]
+            new_note = (
+                resolution_note if resolution_note is not None else existing["resolution_note"]
+            )
             conn.execute(
                 """
                 UPDATE alerts
@@ -269,7 +271,9 @@ class AlertRepository:
                 ).fetchall()
             }
             open_incidents = int(
-                conn.execute("SELECT COUNT(*) FROM incidents WHERE status IN ('open', 'investigating')").fetchone()[0]
+                conn.execute(
+                    "SELECT COUNT(*) FROM incidents WHERE status IN ('open', 'investigating')"
+                ).fetchone()[0]
             )
             return {
                 "total_alerts": total,

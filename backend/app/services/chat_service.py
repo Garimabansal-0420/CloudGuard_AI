@@ -30,10 +30,14 @@ class ChatService:
             alert = self.alerts_repo.get_by_id(alert_id)
             if alert is not None:
                 card = self.playbooks.get(alert["mitre_technique"])
-                steps = list(card["resolution_steps"]) if card else [
-                    "Isolate the principal session and review correlated CloudTrail logs.",
-                    "Confirm source IP and action legitimacy with the resource owner.",
-                ]
+                steps = (
+                    list(card["resolution_steps"])
+                    if card
+                    else [
+                        "Isolate the principal session and review correlated CloudTrail logs.",
+                        "Confirm source IP and action legitimacy with the resource owner.",
+                    ]
+                )
                 answer = (
                     f"Alert {alert['alert_id']} flagged {alert['event_name']} by {alert['user_name']} "
                     f"({alert['risk_level']} risk, score {alert['risk_score']}/100) from {alert['src_ip']} "
@@ -66,8 +70,9 @@ class ChatService:
         cited_techs = sorted({a["mitre_technique"] for a in top_alerts if a["mitre_technique"]})
 
         if any(word in q for word in ("summary", "status", "overview", "today", "high", "risk")):
+            summary_items = ", ".join(f"{a['event_name']} ({a['user_name']})" for a in top_alerts)
             top_line = (
-                f"Top high-risk alerts: {', '.join(f'{a['event_name']} ({a['user_name']})' for a in top_alerts)}."
+                f"Top high-risk alerts: {summary_items}."
                 if top_alerts
                 else "No high-risk alerts are currently open."
             )

@@ -52,16 +52,21 @@ class UserRepository:
                 INSERT INTO users (id, email, full_name, role, password_hash, is_active, created_at)
                 VALUES (?, ?, ?, ?, ?, 1, ?)
                 """,
-                (user_id, email.lower().strip(), full_name.strip(), role, password_hash, created_at),
+                (
+                    user_id,
+                    email.lower().strip(),
+                    full_name.strip(),
+                    role,
+                    password_hash,
+                    created_at,
+                ),
             )
             row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
             return dict(row)
 
     def update_password_hash(self, user_id: str, new_hash: str) -> None:
         with self.db.transaction() as conn:
-            conn.execute(
-                "UPDATE users SET password_hash = ? WHERE id = ?", (new_hash, user_id)
-            )
+            conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (new_hash, user_id))
 
 
 class RefreshTokenRepository:

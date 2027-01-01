@@ -41,7 +41,9 @@ def _to_user_response(user: dict[str, Any]) -> UserResponse:
     )
 
 
-def _issue_token_pair(container: Any, user: dict[str, Any], family_id: str | None = None) -> TokenPairResponse:
+def _issue_token_pair(
+    container: Any, user: dict[str, Any], family_id: str | None = None
+) -> TokenPairResponse:
     access, expires_in = create_access_token(
         subject=str(user["id"]),
         email=str(user["email"]),

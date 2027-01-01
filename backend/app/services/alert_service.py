@@ -67,7 +67,9 @@ class AlertService:
             incident_id: str | None = None
             if scored.level in {"Medium", "High"}:
                 corr_id = raw["correlation_id"] or raw["event_id"]
-                inc_title = self._incident_title(raw["event_name"], scored.mitre_technique, raw["user_name"])
+                inc_title = self._incident_title(
+                    raw["event_name"], scored.mitre_technique, raw["user_name"]
+                )
                 incident = self.incidents_repo.upsert_for_alert(
                     incident_id=f"inc-{secrets.token_hex(6)}",
                     correlation_id=corr_id,
@@ -137,7 +139,9 @@ class AlertService:
             if incident is not None
             else []
         )
-        playbook = self.playbooks.get(alert["mitre_technique"]) if alert["mitre_technique"] else None
+        playbook = (
+            self.playbooks.get(alert["mitre_technique"]) if alert["mitre_technique"] else None
+        )
         return {**alert, "playbook": playbook, "correlated_events": correlated}
 
     def update_alert_status(

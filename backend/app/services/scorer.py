@@ -33,10 +33,18 @@ _DISCOVERY_ACTIONS = frozenset(
     {"ListUsers", "ListRoles", "ListAttachedUserPolicies", "ListSecrets"}
 )
 _HIGH_SENSITIVITY_BUCKETS = frozenset(
-    {"novafin-prod-kyc-pii", "novafin-prod-payroll", "novafin-hr-records", "novafin-prod-backups"}
+    {
+        "novafin-prod-kyc-pii",
+        "novafin-prod-payroll",
+        "novafin-hr-records",
+        "novafin-prod-backups",
+        "novafin-finance-invoices",
+    }
 )
 _ROLE_ALLOWED_BUCKETS: dict[str, frozenset[str]] = {
-    "Developer": frozenset({"novafin-eng-artifacts", "novafin-staging-logs", "novafin-public-assets"}),
+    "Developer": frozenset(
+        {"novafin-eng-artifacts", "novafin-staging-logs", "novafin-public-assets"}
+    ),
     "DevOps": frozenset(
         {
             "novafin-eng-artifacts",
@@ -56,7 +64,9 @@ _ROLE_ALLOWED_BUCKETS: dict[str, frozenset[str]] = {
     ),
     "HR": frozenset({"novafin-hr-records", "novafin-prod-payroll", "novafin-public-assets"}),
     "Intern": frozenset({"novafin-eng-artifacts", "novafin-staging-logs", "novafin-public-assets"}),
-    "ServiceCI": frozenset({"novafin-eng-artifacts", "novafin-staging-logs", "novafin-public-assets"}),
+    "ServiceCI": frozenset(
+        {"novafin-eng-artifacts", "novafin-staging-logs", "novafin-public-assets"}
+    ),
     "ServiceETL": frozenset(
         {"novafin-staging-logs", "novafin-analytics-warehouse", "novafin-prod-kyc-pii"}
     ),
@@ -92,7 +102,7 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 def _ist_hour(event_time: str) -> float:
     dt = datetime.strptime(event_time, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-    total_min = ((dt.hour * 60 + dt.minute + 330) % 1440)
+    total_min = (dt.hour * 60 + dt.minute + 330) % 1440
     return total_min / 60.0
 
 
@@ -173,7 +183,9 @@ class HeuristicThreatScorer:
             else:
                 points += 38.0
                 mitre = mitre or "T1078.004"
-                reasons.append(f"Activity originated from {ip_scope} IP ({event.get('src_country')})")
+                reasons.append(
+                    f"Activity originated from {ip_scope} IP ({event.get('src_country')})"
+                )
 
         # 3. CI/CD supply-chain deviation (service account from unexpected non-runner IP)
         if is_svc and role == "ServiceCI" and ip_scope != "ci_runner":
@@ -203,53 +215,54 @@ class HeuristicThreatScorer:
 
         if name == "DeleteObject" and resource == "novafin-prod-backups" and not is_svc:
             points += 62.0
-            mitre = mitre or "T1485"
+            mitre = "T1485"
             reasons.append("Manual object deletion targeting backup bucket")
 
         if name == "PutBucketPolicy" and not is_terraform:
             points += 54.0
-            mitre = mitre or "T1537"
+            mitre = "T1537"
             reasons.append("Bucket policy modified outside approved IaC workflow")
 
         # 5. Privilege escalation and persistence
         if name in _PRIVESC_ACTIONS and not is_terraform:
             points += 52.0
-            mitre = mitre or ("T1098.003" if "Attach" in name else "T1098")
+            mitre = "T1098.003" if "Attach" in name else "T1098"
             reasons.append(f"IAM identity or privilege modification: {name}")
 
         # 6. Cross-role AssumeRole chaining and secrets harvesting
-        if name == "AssumeRole" and (is_untrusted_ip or (role == "Developer" and "Prod" in resource)):
+        if name == "AssumeRole" and (
+            is_untrusted_ip or (role == "Developer" and "Prod" in resource)
+        ):
             points += 48.0
-            mitre = mitre or "T1550.001"
+            mitre = "T1550.001"
             reasons.append(f"Anomalous cross-role assumption targeting {resource}")
 
         if name in {"GetSecretValue", "GetParametersByPath"} and sensitivity == "restricted":
             points += 46.0
-            mitre = mitre or "T1555.006"
+            mitre = "T1555.006"
             reasons.append(f"Restricted secret access: {resource}")
 
         # 7. Discovery bursts (discount authorized ServiceAudit scanner)
-        if name in _DISCOVERY_ACTIONS and not is_scanner:
-            if is_untrusted_ip or is_off_hours:
-                points += 34.0
-                mitre = mitre or "T1580"
-                reasons.append(f"Unusual infrastructure discovery call: {name}")
+        if name in _DISCOVERY_ACTIONS and not is_scanner and (is_untrusted_ip or is_off_hours):
+            points += 34.0
+            mitre = mitre if mitre.startswith(("T1098", "T1555")) else "T1580"
+            reasons.append(f"Unusual infrastructure discovery call: {name}")
 
         # 8. Unexpected region compute launches & cryptomining pools
         if region in _UNEXPECTED_REGIONS and name in {"RunInstances", "CreateFunction20150331"}:
             points += 64.0
-            mitre = mitre or ("T1648" if "Function" in name else "T1496")
+            mitre = "T1648" if "Function" in name else "T1496"
             reasons.append(f"Compute launch in unapproved region {region}")
 
         if src == "vpc_flow" and dst_port in _MINING_PORTS:
             points += 76.0
-            mitre = mitre or "T1496"
+            mitre = "T1496"
             reasons.append(f"Outbound flow to known mining pool port {dst_port}")
 
         # 9. Internal SYN port scan detection
         if src == "vpc_flow" and tcp_flags == 2 and flow_action == "REJECT":
             points += 48.0
-            mitre = mitre or "T1046"
+            mitre = "T1046"
             reasons.append(f"Rejected internal SYN probe targeting port {dst_port}")
 
         # 10. Out-of-role restricted bucket reads (catches gradual corporate-IP insider!)
@@ -265,10 +278,14 @@ class HeuristicThreatScorer:
             mitre = mitre or "T1530"
             reasons.append(f"Out-of-role successful read from restricted bucket {resource}")
 
-        # 11. Large outbound exfiltration to external/non-AWS IPs (skip routine internal ETL)
-        if src == "vpc_flow" and bytes_out >= 50_000_000 and ip_scope != "internal_vpc":
+        # 11. Large outbound exfiltration to external non-AWS destinations
+        dst_ip = str(event.get("dst_ip", ""))
+        is_external_dst = dst_ip.startswith("203.0.113.") or (
+            dst_ip != "" and not dst_ip.startswith(("10.42.", "192.0.2.", "198.51.100."))
+        )
+        if src == "vpc_flow" and bytes_out >= 50_000_000 and is_external_dst:
             points += 58.0
-            mitre = mitre or "T1048"
+            mitre = "T1048"
             reasons.append(f"High-volume external egress ({bytes_out / 1_000_000:.1f} MB)")
 
         if name == "GetObject" and bytes_out >= 15_000_000 and is_untrusted_ip:
@@ -355,7 +372,10 @@ class SklearnModelScorer:
             raw = float(self.model.decision_function(features)[0])
             ml_score = 100.0 / (1.0 + math.exp(5.0 * raw))
         blended = round(
-            min(100.0, max(0.0, self.blend_weight * ml_score + (1.0 - self.blend_weight) * base.score)),
+            min(
+                100.0,
+                max(0.0, self.blend_weight * ml_score + (1.0 - self.blend_weight) * base.score),
+            ),
             2,
         )
         level = _tier(blended, self.fallback.threshold_medium, self.fallback.threshold_high)

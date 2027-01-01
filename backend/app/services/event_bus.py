@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 from collections.abc import AsyncIterator
 from typing import Any
@@ -18,14 +19,10 @@ class AlertEventBus:
     def publish(self, alert_payload: dict[str, Any]) -> None:
         for queue in list(self._subscribers):
             if queue.full():
-                try:
+                with contextlib.suppress(asyncio.QueueEmpty):
                     queue.get_nowait()
-                except asyncio.QueueEmpty:
-                    pass
-            try:
+            with contextlib.suppress(asyncio.QueueFull):
                 queue.put_nowait(alert_payload)
-            except asyncio.QueueFull:
-                pass
 
     async def subscribe(self) -> AsyncIterator[str]:
         queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue(maxsize=self._max_queue_size)
